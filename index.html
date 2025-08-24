@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CV1 — Connexion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Roboto:wght@400;700&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+  <header class="site-header auth-header">
+    <div class="brand">CV1</div>
+  </header>
+
+  <main class="auth-main">
+    <form id="loginForm" class="card auth-card">
+      <h2>Se connecter</h2>
+      <label for="loginEmail">Email</label>
+      <input id="loginEmail" type="email" placeholder="vous@exemple.com" required>
+      <label for="loginPassword">Mot de passe</label>
+      <input id="loginPassword" type="password" placeholder="••••••••" required>
+      <button class="btn" type="submit">Se connecter</button>
+      <p class="muted">Pas de compte ? <a href="inscription.html">Créer un compte</a></p>
+    </form>
+  </main>
+
+  <footer class="site-footer auth-footer">
+    <small>Démo front-end — aucune donnée envoyée</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

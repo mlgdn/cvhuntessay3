@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CV1 — Mon CV</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Roboto:wght@400;700&family=Lora:ital@0;1&family=Merriweather:wght@300;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- jsPDF pour générer un vrai PDF côté client -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+</head>
+<body class="app-page">
+  <header class="site-header">
+    <div class="brand">CV1</div>
+    <nav class="main-nav">
+      <a href="index.html">Accueil</a>
+      <a href="#" id="navMonCv" class="active">Mon CV</a>
+      <a href="#" id="navActualite">Actualité</a>
+      <a href="#" id="navCompte">Compte</a>
+      <a href="#" id="navRechercher" class="hidden">Rechercher</a>
+    </nav>
+  </header>
+
+  <main class="container two-col">
+    <section id="editor" class="card">
+      <h2>Éditeur</h2>
+      <label>Prénom</label>
+      <input id="cvFirstName" type="text" placeholder="Alex">
+      <label>Nom</label>
+      <input id="cvLastName" type="text" placeholder="Dupont">
+      <label>Titre</label>
+      <input id="cvTitle" type="text" placeholder="Développeur web">
+      <label>Typographie</label>
+      <select id="cvFont">
+        <option value="Inter, system-ui, Arial">Inter (par défaut)</option>
+        <option value="Roboto, system-ui, Arial">Roboto</option>
+        <option value="Georgia, serif">Georgia</option>
+        <option value="Merriweather, serif">Merriweather</option>
+        <option value="'Courier New', monospace">Courier New</option>
+      </select>
+      <label>Résumé</label>
+      <textarea id="cvSummary" rows="4" placeholder="Quelques lignes sur vous..."></textarea>
+      <label>Expériences</label>
+      <textarea id="cvExperience" rows="6" placeholder="- Poste, Entreprise, années..."></textarea>
+      <label>Formations</label>
+      <textarea id="cvEducation" rows="4" placeholder="- Diplôme, Établissement, années..."></textarea>
+      <div class="actions">
+        <button id="saveCv" class="btn">Sauvegarder</button>
+        <button id="editPreviewMode" class="btn outline hidden">Modifier aperçu</button>
+      </div>
+    </section>
+
+    <section id="preview" class="card">
+      <h2>Aperçu (page blanche)</h2>
+      <div id="cvPreview" class="cv white-page"></div>
+      <div class="actions">
+        <button id="downloadPdf" class="btn">Télécharger PDF</button>
+        <button id="downloadDoc" class="btn outline">Télécharger Word (.doc)</button>
+      </div>
+    </section>
+  </main>
+
+  <section class="container hidden" id="actualiteSection">
+    <div class="card">
+      <h3>Actualité</h3>
+      <p>Vues aujourd'hui : <strong id="viewsToday">0</strong></p>
+      <p>Vues totales : <strong id="viewsTotal">0</strong></p>
+      <details><summary>Qui a consulté ?</summary><ul id="viewerList"></ul></details>
+    </div>
+  </section>
+
+  <footer class="site-footer"><p>© CV1 — Démo front-end</p></footer>
+  <script src="app.js"></script>
+</body>
+</html>
